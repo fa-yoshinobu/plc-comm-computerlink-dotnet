@@ -163,6 +163,8 @@ public sealed class ExampleCliContractTests
 
             var result = await RunDotnetAsync(
                 "build",
+                // Keep persistent build workers out of the redirected CLI test process.
+                "--disable-build-servers",
                 "--no-restore",
                 "--nologo",
                 "-v",
